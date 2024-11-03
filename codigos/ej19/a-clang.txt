@@ -1,0 +1,6 @@
+Ejecutando foo1...
+0xffffffff
+Ejecutando foo2...
+0x0
+0xffffffff 0x0
+ 
