@@ -35,16 +35,22 @@ loop:
   popq %rbx
   popq %rbx
   popq %r12
+
   leaq format1, %rdi
   movq %rbx, %rsi
   movq %rax, %rdx
-  xorb %al, %al
+  xorl %eax, %eax
   call printf
+
   popq %rbx
+  xorl %eax, %eax
   ret
 
 noarg:
+  pushq %rbp
   leaq format2, %rdi
-  xorb %al, %al
+  xorl %eax, %eax
   call printf
+  popq %rbp
+  xorl %eax, %eax
   ret
