@@ -1,36 +1,36 @@
 .global fact2
 fact2:
-		movq $1, %rax
-		movq %rdi, %rcx
+    movq $1, %rax
+    movq %rdi, %rcx
 fact2_for:
-        cmpq $1, %rcx
-        jbe fact2_end
+    cmpq $1, %rcx
+    jbe fact2_end
 
-		mulq %rcx
-        dec %rcx
-		jmp fact2_for
+    mulq %rcx
+    dec %rcx
+    jmp fact2_for
 fact2_end:
-		ret
+    ret
 
 .global fact1
 fact1:
-		# Prólogo
-			pushq %rbp
-			movq %rsp, %rbp
+    # Prólogo
+    pushq %rbp
+    movq %rsp, %rbp
 
-		cmpq $1, %rdi
-		jbe caso_base
+    cmpq $1, %rdi
+    jbe caso_base
 caso_recursivo:
-		pushq %rdi
-		dec %rdi
-		call fact1
-		popq %rdx
-		mulq %rdx
-		jmp fact1_end
+    pushq %rdi
+    dec %rdi
+    call fact1
+    popq %rdx
+    mulq %rdx
+    jmp fact1_end
 caso_base:
-		movq %rdi, %rax
+    movq %rdi, %rax
 fact1_end: 
-		movq %rbp, %rsp
-		popq %rbp
-		ret
+    movq %rbp, %rsp
+    popq %rbp
+    ret
 
