@@ -8,20 +8,15 @@
 \usepackage{minted}
 \usepackage{array}
 \usepackage{physics}
-\usepackage[dvipsnames]{xcolor}
 \usepackage{tcolorbox}
 \usepackage{tabularx}
 \usepackage[spanish]{babel}
 \usepackage{multicol}
+%\usepackage[dvipsnames]{xcolor}
 \usepackage[makeroom]{cancel}
 \usepackage{adjustbox}
 \usepackage{tikz}
-\usetikzlibrary{positioning, calc}
-\usepackage{xcolor}
-\usepackage[makeroom]{cancel}
-\usepackage{adjustbox}
-\usepackage{tikz}
-\usetikzlibrary{positioning, calc, tikzmark, decorations.pathreplacing}
+\usetikzlibrary{positioning, calc, tikzmark, decorations.pathreplacing, babel}
 \usepackage{hyperref}
 \usepackage{amssymb}
 \usepackage{gradient-text}
@@ -29,6 +24,19 @@
 \usepackage{tabularray}
 \usepackage[nameinlink]{cleveref}
 \usepackage{caption}
+\usepackage[outline]{contour}
+
+\newsavebox\stepone
+\newsavebox\steptwo
+\newsavebox\stepthree
+\newsavebox\stepfour
+\newsavebox\stepfive
+\newsavebox\stepsix
+\newsavebox\stepseven
+
+\newsavebox\ssevenlabel
+
+\newcommand{\ttbold}[1]{{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{#1}}}}
 
 \setminted{breaklines}
 \setminted[asm]{style=emacs}
@@ -273,7 +281,7 @@
 	
 	\codelisting{asm}{ej11b.s}{codigos/ej11/ej11.s}
 	
-	\section*{12}
+	\section*{12)}
 	
 	\subsection*{a,b,c)}
 	
@@ -291,6 +299,6 @@
 	
 	\codelisting{asm}{ej13.s}{codigos/ej13/ej13.s}
 
-	\textbf{Nota:} La definición en lenguaje C de la función \texttt{fact1} está mal definida para \texttt{0}; devuelve cero, pero el factorial de cero es 1. Decidimos igualmente convertir el código como está en la consigna.
+	\textbf{Nota:} La definición en lenguaje C de la función \texttt{fact1} está mal definida para \texttt{0}; devuelve cero, pero $0!=1$. De todas formas, decidimos convertir el código a ensamblador como está en la consigna.
 
 \end{document}
