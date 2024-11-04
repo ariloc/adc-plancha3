@@ -4,7 +4,7 @@ fact2:
 		movq %rdi, %rcx
 fact2_for:
         cmpq $1, %rcx
-        jle fact2_end
+        jbe fact2_end
 
 		mulq %rcx
         dec %rcx
@@ -19,7 +19,7 @@ fact1:
 			movq %rsp, %rbp
 
 		cmpq $1, %rdi
-		jle caso_base
+		jbe caso_base
 caso_recursivo:
 		pushq %rdi
 		dec %rdi

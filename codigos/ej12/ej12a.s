@@ -43,7 +43,7 @@ main:
         
         call printf
 
-        popq %r8 # vaciado de pila
+        popq %rbp # vaciado de pila
         ret
 
 .global suma_arr
@@ -110,13 +110,16 @@ min_end:
 # arg1: dir. de memoria del arreglo (quad)
 # arg2: longitud del arreglo (byte)
 prom_arr:
+		# preservar rsi
+		pushq %rsi
         call suma_arr
+		popq %rsi
+		
         cvtsi2sdq %rax, %xmm0
 
-        xorl %ecx, %ecx
+        movzb %sil, %rsi
         movb %sil, %cl
         cvtsi2sdq %rcx, %xmm1
 
         divsd %xmm1, %xmm0
         ret
-
