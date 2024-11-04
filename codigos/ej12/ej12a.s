@@ -6,44 +6,47 @@ mensaje: .asciz "Suma del arreglo: %d\nElemento maximo: %d\nElemento minimo: %d\
 .text
 .global main
 main:
-        pushq %rbp # alineamiento de pila
+        pushq %rbp
+        movq %rsp, %rbp
    
         leaq list, %rdi   # arg1
         movb length, %sil # arg2
 
         # caller saved
-        pushq %rsi
-        pushq %rdi
+        subq $0x20, %rsp    # reserva para después
+        movq %rdi, -8(%rbp)
+        movb %sil, -9(%rbp)
 
         call suma_arr
-        pushq %rax
+        movl %eax, -16(%rbp)
 
-        movq 8(%rsp),  %rdi
-        movq 16(%rsp), %rsi
+        movq -8(%rbp), %rdi
+        movb -9(%rbp), %sil
         call max_arr
-        pushq %rax
+        movl %eax, -20(%rbp)
 
-        movq 16(%rsp),  %rdi
-        movq 24(%rsp), %rsi
+        movq -8(%rbp), %rdi
+        movb -9(%rbp), %sil
         call min_arr
-        pushq %rax
+        movl %eax, -24(%rbp)
 
-        movq 24(%rsp),  %rdi
-        movq 32(%rsp), %rsi
-        call prom_arr
+        movq -8(%rbp), %rdi
+        movb -9(%rbp), %sil
+        call prom_arr       # devuelve el prom %xmm0 para printf
      
         # preparacion de argumentos para printf
-        popq %rcx
-        popq %rdx
-        popq %rsi           
+        movl -24(%rbp), %ecx
+        movl -20(%rbp), %edx
+        movl -16(%rbp), %esi           
         
-        addq $16, %rsp      # se 'liberan' los valores de rdi y rsi reservados
         movb $1, %al        # registros vectoriales usados = 1
         leaq mensaje, %rdi  # dir de str formato
         
         call printf
 
-        popq %rbp # vaciado de pila
+        xorl %eax, %eax
+        movq %rbp, %rsp
+        popq %rbp
         ret
 
 .global suma_arr
@@ -110,11 +113,10 @@ min_end:
 # arg1: dir. de memoria del arreglo (quad)
 # arg2: longitud del arreglo (byte)
 prom_arr:
-		# preservar rsi
-		pushq %rsi
+        pushq %rsi          # preservar rsi
         call suma_arr
-		popq %rsi
-		
+        popq %rsi
+        
         cvtsi2sdq %rax, %xmm0
 
         movzb %sil, %rsi
