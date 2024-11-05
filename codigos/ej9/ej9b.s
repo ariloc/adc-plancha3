@@ -8,9 +8,9 @@ str:    .asciz "Hola mundo\n"
 .global main
 main:
     leaq a, %rdx
-    movw  (%rdx), %ax            # ax = 0xffff
-    movb 3(%rdx), %al            # al = 0x63
+    movw  (%rdx), %ax           # ax = 0xffff
+    movb 3(%rdx), %al           # al = 0x63
     movl 8(%rdx), %esi          # esi = "aloH"
     movl 4(%rdx), %edi          # edi = 0x3fc00000
-    movl    %esi, (%rdx)
+    movl %esi, (%rdx)
     retq
