@@ -12,7 +12,7 @@
 \usepackage{tabularx}
 \usepackage[spanish]{babel}
 \usepackage{multicol}
-\usepackage[dvipsnames]{xcolor}
+%\usepackage[dvipsnames]{xcolor}
 \usepackage[makeroom]{cancel}
 \usepackage{adjustbox}
 \usepackage{tikz}
@@ -46,31 +46,31 @@
 \tcbuselibrary{minted}
 
 \newtcolorbox{comentario}[1][]{
-    title=\textit{Comentario},
-    colframe=gray!50!black, 
-    colback=lightgray!50!white, 
-    fonttitle=\sffamily, 
-    fontupper=\small\sffamily, 
-    width=.75\linewidth, 
-    after skip=0pt,
-    #1
+	title=\textit{Comentario},
+	colframe=gray!50!black, 
+	colback=lightgray!50!white, 
+	fonttitle=\sffamily, 
+	fontupper=\small\sffamily, 
+	width=.75\linewidth, 
+	after skip=0pt,
+	#1
 }
 
 \newtcbinputlisting[auto counter, crefname={Listing}{Listings}]{\codelisting}[4][]{
-    listing engine=minted,
-    listing file = {#4},
-    title = {\ttfamily{#3}} {\sffamily[Listing \thetcbcounter]},
-    breakable,
-    fonttitle={\small\renewcommand{\ttdefault}{pcr}\bfseries},
-    halign title = center,
-    minted language = {#2},
-    minted style = emacs,
-    minted options={linenos,numbersep=3mm},
-    colback=blue!5!white,colframe=blue!75!black,listing only,
-    left=5mm,enhanced,
-    overlay={\begin{tcbclipinterior}\fill[red!20!blue!20!white] (frame.south west)
-rectangle ([xshift=5mm]frame.north west);\end{tcbclipinterior}},
-    #1
+	listing engine=minted,
+	listing file = {#4},
+	title = {\ttfamily{#3}} {\sffamily[Listing \thetcbcounter]},
+	breakable,
+	fonttitle={\small\renewcommand{\ttdefault}{pcr}\bfseries},
+	halign title = center,
+	minted language = {#2},
+	minted style = emacs,
+	minted options={linenos,numbersep=3mm},
+	colback=blue!5!white,colframe=blue!75!black,listing only,
+	left=5mm,enhanced,
+	overlay={\begin{tcbclipinterior}\fill[red!20!blue!20!white] (frame.south west)
+			rectangle ([xshift=5mm]frame.north west);\end{tcbclipinterior}},
+	#1
 }
 
 \tikzset{every tikzmarknode/.style={minimum width=0pt}}
@@ -89,70 +89,280 @@ rectangle ([xshift=5mm]frame.north west);\end{tcbclipinterior}},
 
 \setlength{\parindent}{0pt}
 
+#\hypersetup{colorlinks, urlcolor={blue}, allcolors={blue!70!black}}
+
 \begin{document}
-    \maketitle
+	\maketitle
+	
+	\section*{6)}
+	En este ejercicio, en el apartado a) se nos pide volver a realizar el ej14 de la plancha 1 utilizando Assembler x86-64. En el apartado b) se nos pide explicar si es necesario el uso de GDB o si se puede utilizar el código de salida.
+	
+	\subsection*{a)}
+	Los resultados de las siguientes operaciones quedarán almacenados en el registro \texttt{eax}
+	\subsubsection*{a)}
+	\makebox[\linewidth]{\texttt{10000000 00000000 00000000 00000000 = }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{1}}}\texttt{ \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{31}}}} \\
+	
+	\codelisting{asm}{ej6a.s}{codigos/ej6/ej6_a.s}
+	
+	\subsubsection*{b)}
+	\makebox[\linewidth]{\texttt{00000000 00000000 10000000 00000000 = (1 \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{15}}}\texttt{) | (1 \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{31}}})} \\
+	
+	\codelisting{asm}{ej6b.s}{codigos/ej6/ej6_b.s}
+	
+	\subsubsection*{c)}
+	\makebox[\linewidth]{\texttt{11111111 11111111 11111111 00000000 = -1 \& }\ttbold{-256}} \\
+	
+	\codelisting{asm}{ej6c.s}{codigos/ej6/ej6_c.s}
+	
+	\subsubsection*{d)}
+	\makebox[\linewidth]{\texttt{10101010 00000000 00000000 10101010 = 0xAA }\ttbold{|}\texttt{ (0xAA \char60\char60{} }\ttbold{24}\texttt{)}} \\
+	
+	\codelisting{asm}{ej6d.s}{codigos/ej6/ej6_d.s}
+	
+	\subsubsection*{e)}
+	\makebox[\linewidth]{\texttt{00000000 00000000 00000101 00000000 = 5 }\ttbold{\char60\char60}\texttt{ 8}} \\
+	
+	\codelisting{asm}{ej6e.s}{codigos/ej6/ej6_e.s}
+	
+	\subsubsection*{f)}
+	\makebox[\linewidth]{\texttt{11111111 11111111 11111111 11111111 = -1 \& (}\raisebox{0.5ex}{\contour{black}{\texttildelow}}\texttt{(1 \char60\char60{} 8))}} \\
+	
+	\codelisting{asm}{ej6f.s}{codigos/ej6/ej6_f.s}
+	
+	\subsubsection*{g)}
+	\makebox[\linewidth]{\texttt{11111111 11111111 11111111 11111111 = 0 }\contour{black}{\texttt{-}}\texttt{ 1}} \\
+	
+	\codelisting{asm}{ej6g.s}{codigos/ej6/ej6_g.s}
+	
+	\subsubsection*{h)}
+	\makebox[\linewidth]{\texttt{00000000 00000000 00000000 00000000 = 0x80000000 + }\ttbold{0x80000000}} \\
+	
+	\codelisting{asm}{ej6h.s}{codigos/ej6/ej6_h.s}
+	
+	\subsection*{b)}
+	Dado que los resultados estan en \texttt{eax}, tienen un tamaño de 4bytes, por otro lado, sabemos que en código de salida solo se muestran correctamente datos almacenados en el registro \texttt{al} de 1byte, luego en este caso no es posible utilizar el mencionado. Es por esto que necesitamos utilizar GDB.
+	
+	\section*{7)}
+	En el apartado a), se nos pide dar un programa en Assembler x86-64 que permute la parte alta del registro \texttt{rax}, por la baja utilizando la rotación. En el apartado b) se nos pide realizar un programa que cuente cuantos 1 tiene un número dado, utilizando la instrucción \texttt{adc}
+	\subsection*{a)}
+	
+	\codelisting{asm}{ej7a.s}{codigos/ej7/ej7_a.s}
+	
+	\subsection*{b)}
+	\codelisting{asm}{ej7b.s}{codigos/ej7/ej7_b.s}
+	
+	\section*{8)}
+	Se nos pide que completemos este programa para que los resultados se puedan interpretar correctamente primero en \texttt{rax} signado y luego en \texttt{eax} sin signo. \\
+	
+	\codelisting{asm}{ej8.s}{codigos/ej8/ej8.s}
+	
+	\section*{9)}
+	\subsection*{a)}
+	
+	Utilizando \texttt{info address <etiqueta>} obtuvimos las direcciones de memoria asignadas a cada etiqueta antes de ejecutar el código. Luego, con \texttt{x/bx <dirección de memoria>} visualizamos los valores en cada byte en hexadecimal.
+	
+	\begin{table}[H]
+		\caption{Esquema de memoria de los datos inicializados, antes de ejecutar el programa.}
+		\begin{center}
+		\begin{tabular}{ |c|c|l| }
+		\hline
+		\textbf{Etiqueta} & \textbf{Dirección de memoria} & \textbf{Valor almacenado} \\
+		\hline
+		\texttt{a} 	& \texttt{0x404028} & \texttt{0xff (-1)} \\
+			 	   	& \texttt{0x404029} & \texttt{0xff}	\\
+		\hline
+		\texttt{b} 	& \texttt{0x40402a} & \texttt{0xaa (0xaa y 99)}	\\ 
+					& \texttt{0x40402b} & \texttt{0x63}	\\
+		\hline
+		\texttt{c} 	& \texttt{0x40402c} & \texttt{0x00} (1.5)\\ 
+					& \texttt{0x40402d} & \texttt{0x00} \\
+					& \texttt{0x40402e} & \texttt{0xc0} \\
+					& \texttt{0x40402f} & \texttt{0x3f} \\
+		\hline
+		\texttt{str} 	&	\texttt{0x404030} & \texttt{0x48} ('H')\\ % H 
+						&	\texttt{0x404031} & \texttt{0x6f} ('o')\\ % o
+						&	\texttt{0x404032} & \texttt{0x6c} ('l')\\ % l
+						&	\texttt{0x404033} & \texttt{0x61} ('a')\\ % a
+						&	\texttt{0x404034} & \texttt{0x20} (' ')\\ % _
+						&	\texttt{0x404035} & \texttt{0x6d} ('m')\\ % m
+						&	\texttt{0x404036} & \texttt{0x75} ('u')\\ % u
+						&	\texttt{0x404037} & \texttt{0x6e} ('n')\\ % n
+						&	\texttt{0x404038} & \texttt{0x64} ('d')\\ % d
+						&	\texttt{0x404039} & \texttt{0x6f} ('o')\\ % o
+						&	\texttt{0x40403a} & \texttt{0x0a} ('$\backslash$n')\\ % \n
+						&	\texttt{0x40403b} & \texttt{0x00} ('$\backslash$0')\\ % \0
+		\hline
+	\end{tabular}
+	\end{center}
+	\end{table}
+	
+	\textbf{Nota:} Observar que el `\texttt{$\backslash$n}' se guarda directamente como el caracter de nueva línea (\texttt{ASCII 0x0a}), en vez de guardar el `$\backslash$' y luego el `\texttt{n}' en diferentes bytes. La razón detrás de esto es que el Assembler de GNU, o \texttt{as}, reconoce este ``escape'' y lo interpreta de esa forma a la hora de inicializar el string. \footnote{Leer: \href{https://sourceware.org/binutils/docs/as/Strings.html}{https://sourceware.org/binutils/docs/as/Strings.html}}
+	
+	\subsection*{b)}
+	
+	\codelisting{asm}{ej9b.s}{codigos/ej9/ej9b.s}
+	
+	\subsection*{c)}
+	
+	\begin{table}[H]
+		\caption {Esquema de memoria de los datos luego de ejecutar la línea \texttt{movl \%esi, (\%rdx)}.}
+		\begin{center}
+		\begin{tabular}{ |c|c|l| }
+			\hline
+			\textbf{Etiqueta} & \textbf{Dirección de memoria} & \textbf{Valor almacenado} \\
+			\hline
+			\texttt{a} 	& \texttt{0x404028} & \textcolor{magenta}{\texttt{0x48} ('H')}\\ 
+						& \texttt{0x404029} & \textcolor{magenta}{\texttt{0x6f} ('o')}\\
+			\hline
+			\texttt{b} 	& \texttt{0x40402a} & \textcolor{magenta}{\texttt{0x6c} ('l')}\\ 
+						& \texttt{0x40402b} & \textcolor{magenta}{\texttt{0x61} ('a')}\\
+			\hline
+			\texttt{c} 	& \texttt{0x40402c} & \texttt{0x00 (1.5)}\\ 
+						& \texttt{0x40402d} & \texttt{0x00}\\
+						& \texttt{0x40402e} & \texttt{0xc0}\\
+						& \texttt{0x40402f} & \texttt{0x3f}\\
+			\hline
+			\texttt{str} 	&	\texttt{0x404030} & \texttt{0x48} ('H')\\ % H 
+							&	\texttt{0x404031} & \texttt{0x6f} ('o')\\ % o
+							&	\texttt{0x404032} & \texttt{0x6c} ('l')\\ % l
+							&	\texttt{0x404033} & \texttt{0x61} ('a')\\ % a
+							&	\texttt{0x404034} & \texttt{0x20} (' ')\\ % _
+							&	\texttt{0x404035} & \texttt{0x6d} ('m')\\ % m
+							&	\texttt{0x404036} & \texttt{0x75} ('u')\\ % u
+							&	\texttt{0x404037} & \texttt{0x6e} ('n')\\ % n
+							&	\texttt{0x404038} & \texttt{0x64} ('d')\\ % d
+							&	\texttt{0x404039} & \texttt{0x6f} ('o')\\ % o
+							&	\texttt{0x40403a} & \texttt{0x0a} ('$\backslash$n')\\ % \n
+							&	\texttt{0x40403b} & \texttt{0x00} ('$\backslash$0')\\ % \0
+			\hline
+		\end{tabular}
+	\end{center}
+	\end{table}
+	
+	Como se puede ver, los espacios de memoria de \texttt{a} y \texttt{b} cambiaron, y ahora juntos contienen la cadena ``Hola''. Esto es porque en el programa pasó lo siguiente: 
+	\begin{itemize}
+		\item La instrucción \texttt{leaq a, \%rdx} guardó la dirección de memoria de \texttt{a} en el registro \texttt{rdx}. 
+		\item Luego, la instrucción \mintinline{asm}{movl 8(%rdx), %esi} copió en \texttt{esi} los primeros 4 bytes del string guardado en \texttt{str}, pero al reves (``olaH''), respetando el formato \textit{little endian} en el que se guardan los datos de más de un byte. 
+		\item Por último, \mintinline{asm}{movl %esi, (%rdx)} copió este ``olaH'' en la dirección de memoria guardada en el registro \texttt{rdx} (dereferenciando), que justamente es la dirección de \texttt{a}.
+	\end{itemize}
 
-\section*{6)}
-En este ejercicio, en el apartado a) se nos pide volver a realizar el ej14 de la plancha 1 utilizando Assembler x86-64. En el apartado b) se nos pide explicar si es necesario el uso de GDB o si se puede utilizar el código de salida.
+	\section*{10)}
 
-\subsection*{a)}
-Los resultados de las siguientes operaciones quedarán almacenados en el registro \texttt{eax}
-\subsubsection*{a)}
-\makebox[\linewidth]{\texttt{10000000 00000000 00000000 00000000 = }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{1}}}\texttt{ \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{31}}}} \\
+	\subsection*{a,b)}
+	
+		\begin{table}[H]
+		\begin{center}
+			\caption {Esquema de memoria de los datos inicializados.}
+		\begin{tabular}{ |c|c|c| }
+			\hline
+			\textbf{Etiqueta} & \textbf{Dirección de memoria} & \textbf{Valor almacenado} \\
+			\hline
+			\texttt{a} 	& \texttt{0x404028} & \texttt{0x01}\\ 
+						& \texttt{0x404029} & \texttt{0x00}\\
+						& \texttt{0x40402a} & \texttt{0x00}\\ 
+						& \texttt{0x40402b} & \texttt{0x00}\\
+						\cline{3-3}
+						& \texttt{0x40402c} & \texttt{0x02}\\ 
+						& \texttt{0x40402d} & \texttt{0x00}\\
+						& \texttt{0x40402e} & \texttt{0x00}\\ 
+						& \texttt{0x40402f} & \texttt{0x00}\\
+						\cline{3-3}
+						& \texttt{0x404030} & \texttt{0x03}\\ 
+						& \texttt{0x404031} & \texttt{0x00}\\
+						& \texttt{0x404032} & \texttt{0x00}\\ 
+						& \texttt{0x404033} & \texttt{0x00}\\
+						\cline{3-3}
+						& \texttt{0x404034} & \texttt{0x04}\\ 
+						& \texttt{0x404035} & \texttt{0x00}\\
+						& \texttt{0x404036} & \texttt{0x00}\\ 
+						& \texttt{0x404037} & \texttt{0x00}\\
+			\hline
+			\texttt{g} 	& \texttt{0x404038} & \texttt{0x88}\\ 
+						& \texttt{0x404039} & \texttt{0x77}\\
+						& \texttt{0x40403a} & \texttt{0x66}\\ 
+						& \texttt{0x40403b} & \texttt{0x55}\\
+						& \texttt{0x40403c} & \texttt{0x44}\\ 
+						& \texttt{0x40403d} & \texttt{0x33}\\
+						& \texttt{0x40403e} & \texttt{0x22}\\ 
+						& \texttt{0x40403f} & \texttt{0x11}\\
+			\hline
+			\texttt{msg} 	& \texttt{0x404040} & \texttt{0x49}\\ % I
+							& \texttt{0x404041} & \texttt{0x6d}\\ % m
+							& \texttt{0x404042} & \texttt{0x70}\\ % p
+							& \texttt{0x404043} & \texttt{0x72}\\ % r
+							& \texttt{0x404044} & \texttt{0x69}\\ % i
+							& \texttt{0x404045} & \texttt{0x6d}\\ % m
+							& \texttt{0x404046} & \texttt{0x65}\\ % e
+							& \texttt{0x404047} & \texttt{0x20}\\ % _
+							& \texttt{0x404048} & \texttt{0x25}\\ % %
+							& \texttt{0x404049} & \texttt{0x63}\\ % c
+							& \texttt{0x40404a} & \texttt{0x0a}\\ % \n
+							& \texttt{0x40404b} & \texttt{0x00}\\ % \0
+			\hline
+		\end{tabular}
+		\end{center}
+		\end{table}
+	
+	\subsection*{c)}
+	
+	\begin{table}[H]
+		\begin{center}
+			\caption{Contenido de registros luego de ejecutar las instrucciones del programa.}
+			\begin{tabular}{ |l c l| } 
+			\hline
+			\mintinline{asm}{subq $8, %rsp}	 			& $\rightarrow$ & \texttt{rsp = 0x7fffffffebc0}\\
+			\hline
+			\mintinline{asm}{movq $g, %rax} 				& $\rightarrow$	& \texttt{rax = 0x4040438}\\
+			\hline
+			\mintinline{asm}{movl g+4, %eax} 				& $\rightarrow$ & \texttt{rax = 0x11223344}\\
+			\hline
+			\mintinline{asm}{movq $3, %rbx} 				& $\rightarrow$ & \texttt{rbx = 0x3}\\
+			\hline
+			\mintinline{asm}{movb a(,%rbx,4), %al} 		& $\rightarrow$ & \texttt{rax = 0x11223304}\\
+			\hline
+			\mintinline{asm}{leaq msg, %rdi} 				& $\rightarrow$ & \texttt{rdi = 0x404040}\\
+			\hline
+			\mintinline{asm}{movb (%rdi, %rbx, 2), %sil} 	& $\rightarrow$ & \texttt{sil = 0x65}\\
+			\hline
+			\mintinline{asm}{xorl %eax, %eax} 				& $\rightarrow$ & \texttt{rax = 0x0}\\
+			\hline
+			\mintinline{asm}{call printf}					& $\rightarrow$ & \texttt{rax = 0xa} \\
+			\hline
+			\mintinline{asm}{addq $8, %rsp} 				& $\rightarrow$ & \texttt{rsp = 0x7fffffffebc8}\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\end{table}
+	
+	\subsection*{d)}
+	
+	Lo que se imprimiría en pantalla luego de la instrucción \mintinline{asm}{call printf} es: ``Imprime e$\backslash$n". Esto es debido a que a \texttt{printf} se le pasa como primer argumento el contenido de \texttt{msg}, que es la cadena de formato ``\texttt{Imprime \%c$\backslash$n}", y como segundo argumento \texttt{0x65}, un valor que se mueve al registro \texttt{sil}, que representa el caracter `\texttt{e}' en el sistema ASCII. Ya que el formato tiene el especificador `\texttt{\%c}', \texttt{printf} interpreta este byte como un \texttt{char} y por lo tanto imprime la letra.
+	
+	\section*{11)}
+	
+	A continuación, la función \texttt{str\_reverse} toma un array de bytes y su longitud, y lo invierte.
+	
+	\codelisting{asm}{ej11b.s}{codigos/ej11/ej11.s}
+	
+	\section*{12)}
+	
+	\subsection*{a,b,c)}
+	
+	En el próximo programa se encuentran los tres primeros apartados del ejercicio: La función de suma es \texttt{suma\_arr}, las del máximo, mínimo y promedio son \texttt{max\_arr}, \texttt{min\_arr} y \texttt{prom\_arr} respectivamente, y en el main se utiliza \texttt{printf} para imprimir los resultados.
+	
+	\codelisting{asm}{ej12a.s}{codigos/ej12/ej12a.s}
+	
+	\subsection*{d)}
+	
+	Modificamos las funciones \texttt{max\_arr} y \texttt{min\_arr} para utilizar \texttt{CMOVss}.
+	
+	\codelisting{asm}{ej12d.s}{codigos/ej12/ej12d.s}
+	
+	\section*{13)}
+	
+	\codelisting{asm}{ej13.s}{codigos/ej13/ej13.s}
 
-\codelisting{asm}{ej6a.s}{codigos/ej6/ej6_a.s}
-
-\subsubsection*{b)}
-\makebox[\linewidth]{\texttt{00000000 00000000 10000000 00000000 = (1 \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{15}}}\texttt{) | (1 \char60\char60{} }{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{31}}})} \\
-
-\codelisting{asm}{ej6b.s}{codigos/ej6/ej6_b.s}
-
-\subsubsection*{c)}
-\makebox[\linewidth]{\texttt{11111111 11111111 11111111 00000000 = -1 \& }\ttbold{-256}} \\
-
-\codelisting{asm}{ej6c.s}{codigos/ej6/ej6_c.s}
-
-\subsubsection*{d)}
-\makebox[\linewidth]{\texttt{10101010 00000000 00000000 10101010 = 0xAA }\ttbold{|}\texttt{ (0xAA \char60\char60{} }\ttbold{24}\texttt{)}} \\
-
-\codelisting{asm}{ej6d.s}{codigos/ej6/ej6_d.s}
-
-\subsubsection*{e)}
-\makebox[\linewidth]{\texttt{00000000 00000000 00000101 00000000 = 5 }\ttbold{\char60\char60}\texttt{ 8}} \\
-
-\codelisting{asm}{ej6e.s}{codigos/ej6/ej6_e.s}
-
-\subsubsection*{f)}
-\makebox[\linewidth]{\texttt{11111111 11111111 11111111 11111111 = -1 \& (}\raisebox{0.5ex}{\contour{black}{\texttildelow}}\texttt{(1 \char60\char60{} 8))}} \\
-
-\codelisting{asm}{ej6f.s}{codigos/ej6/ej6_f.s}
-
-\subsubsection*{g)}
-\makebox[\linewidth]{\texttt{11111111 11111111 11111111 11111111 = 0 }\contour{black}{\texttt{-}}\texttt{ 1}} \\
-
-\codelisting{asm}{ej6g.s}{codigos/ej6/ej6_g.s}
-
-\subsubsection*{h)}
-\makebox[\linewidth]{\texttt{00000000 00000000 00000000 00000000 = 0x80000000 + }\ttbold{0x80000000}} \\
-
-\codelisting{asm}{ej6h.s}{codigos/ej6/ej6_h.s}
-
-\subsection*{b)}
-Dado que los resultados estan en \texttt{eax}, tienen un tamaño de 4bytes, por otro lado, sabemos que en código de salida solo se muestran correctamente datos almacenados en el registro \texttt{al} de 1byte, luego en este caso no es posible utilizar el mencionado. Es por esto que necesitamos utilizar GDB.
-
-\section*{7)}
-En el apartado a), se nos pide dar un programa en Assembler x86-64 que permute la parte alta del registro \texttt{rax}, por la baja utilizando la rotación. En el apartado b) se nos pide realizar un programa que cuente cuantos 1 tiene un número dado, utilizando la instrucción \texttt{adc}
-\subsection*{a)}
-
-\codelisting{asm}{ej7a.s}{codigos/ej7/ej7_a.s}
-
-\subsection*{b)}
-\codelisting{asm}{ej7b.s}{codigos/ej7/ej7_b.s}
-
-\section*{8)}
-Se nos pide que completemos este programa para que los resultados se puedan interpretar correctamente primero en \texttt{rax} signado y luego en \texttt{eax} sin signo. \\
-
-\codelisting{asm}{ej8.s}{codigos/ej8/ej8.s}
+	\textbf{Nota:} La definición en lenguaje C de la función \texttt{fact1} está mal definida para \texttt{0}; devuelve cero, pero $0!=1$. De todas formas, decidimos convertir el código a ensamblador como está en la consigna.
 
 \section*{14)}
 Se nos pide que escribamos un programa en Assembler x86-64 que dada una cantidad variable de argumentos recibidos por terminal, este devuelva el resultado de la suma del cuadrado de cada uno de ellos\\
@@ -166,15 +376,15 @@ Observamos que se pasan 8 argumentos a la función \texttt{f}. Entonces, por la 
 
 \vspace{-10pt}
 \begin{multicols}{2}
-\begin{itemize}
-    \setlength\itemsep{5pt}
-    \item \mintinline{c}{char a} $\rightarrow$ \texttt{\%dil}
-    \item \mintinline{c}{int b} $\rightarrow$ \texttt{\%esi}
-    \item \mintinline{c}{char c} $\rightarrow$ \texttt{\%dl}
-    \item \mintinline{c}{long d} $\rightarrow$ \texttt{\%rcx}
-    \item \mintinline{c}{char e} $\rightarrow$ \texttt{\%r8b}
-    \item \mintinline{c}{short f} $\rightarrow$ \texttt{\%r9w}
-\end{itemize}
+	\begin{itemize}
+		\setlength\itemsep{5pt}
+		\item \mintinline{c}{char a} $\rightarrow$ \texttt{\%dil}
+		\item \mintinline{c}{int b} $\rightarrow$ \texttt{\%esi}
+		\item \mintinline{c}{char c} $\rightarrow$ \texttt{\%dl}
+		\item \mintinline{c}{long d} $\rightarrow$ \texttt{\%rcx}
+		\item \mintinline{c}{char e} $\rightarrow$ \texttt{\%r8b}
+		\item \mintinline{c}{short f} $\rightarrow$ \texttt{\%r9w}
+	\end{itemize}
 \end{multicols}
 
 Luego, los dos argumentos restantes, \mintinline{c}{int g} e \mintinline{c}{int h} deberán ser pasados, por la convención, pushéandolos al stack. En concreto, la convención indica que deben ser pusheados en orden de ``derecha a izquierda'', significando entonces que se pusheará primero el valor para \mintinline{c}{int h} en la llamada a \texttt{f}, y luego el valor para \mintinline{c}{int g}. Notar que esto está dado de esta forma pues así la función puede fácilmente tomar los argumentos del stack (hacer ``pop'' de los elementos) en el orden de ``izquierda a derecha'' en su declaración, conociendo con mayor facilidad la posición del primero de éstos sin necesidad de calcular los tamaños del resto de argumentos (si el orden en el que pushearan fuera al revés)\footnote{\textit{AMD64 System V ABI}, v1.0, nota a pie de página n°21.}.\\
@@ -187,121 +397,121 @@ También tendremos en cuenta que se almacena en la pila la dirección de retorno
 
 Así, suponiendo que \texttt{\%rsp} inicialmente vale \texttt{0x7fffffffebc8}, la pila resulta como en la \textbf{\autoref{fig:pila_16}}.\\
 
-    \begin{figure}
-    \centering
-    \begin{adjustbox}{totalheight = .97\textheight}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|c|m{1.25cm}m{2cm}}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            vline{2-3} = {10-17}{1pt,red}, 
-            vline{2-3} = {18-25}{1pt,blue}, 
-            vline{2-3} = {26-33}{1pt,green}, 
-            vline{2-3} = {34-40}{1pt,orange}, 
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            cell{10-18}{2} = {bg=red!10},
-            cell{18-25}{2} = {bg=blue!10},
-            cell{26-33}{2} = {bg=green!10},
-            cell{34-40}{2} = {bg=orange!10},
-            rowsep = 1pt,
-        }
-        \tikzmarknode{H}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ & & \SetCell[r=41]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbp} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \texttt{\scriptsize0x7fffffffebc0} & \\
-        \SetHline[1]{2}{1pt, violet}
-        \SetHline[2]{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{A}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-        \texttt{\scriptsize0x7fffffffebb8} & \tikzmarknode{B}{\texttt{0x08}} \\
-        \SetHline[1]{2}{1pt, red}
-        \SetHline[2]{2}{1pt, blue}
-        \texttt{\scriptsize0x7fffffffebb7} & \tikzmarknode{C}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-        \texttt{\scriptsize0x7fffffffebb0} & \tikzmarknode{D}{\texttt{0x07}} \\
-        \SetHline[1]{2}{1pt, blue}
-        \SetHline[2]{2}{1pt, green}
-        \texttt{\scriptsize0x7fffffffebaf} & \tikzmarknode{E}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x40} \\
-                                           & \texttt{0x40} \\
-        \texttt{\scriptsize0x7fffffffeba8} & \tikzmarknode{F}{\texttt{0x28}} \\
-        \SetHline[1]{2}{1pt, green}
-        \SetHline[2]{2}{1pt, orange}
-        \texttt{\scriptsize0x7fffffffeba7} & \tikzmarknode{I}{\texttt{0x7F}} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xEB} \\
-        \texttt{\scriptsize0x7fffffffeba0} & \tikzmarknode{J}{\texttt{0xC0}} \\
-        \SetHline{2}{1pt, orange}
-                                           & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-    \draw [thick,decorate,decoration={brace},red]
-        ($(A) + (0.7, 0.2)$) -- ($(B) + (0.7,-0.2)$) node [midway,xshift=0.65cm,text=black] {\small\mintinline{c}{int h}};
-    \draw [thick,decorate,decoration={brace},blue]
-        ($(C) + (0.7, 0.2)$) -- ($(D) + (0.7,-0.2)$) node [midway,xshift=0.65cm,text=black] {\small\mintinline{c}{int g}};
-    \draw [thick,decorate,decoration={brace},green]
-        ($(E) + (0.7, 0.2)$) -- ($(F) + (0.7,-0.2)$) node [midway,xshift=1.05cm,text=black,text width=2cm,align=center] {\small{}Dirección de retorno};
-    \draw [thick,decorate,decoration={brace},orange]
-        ($(I) + (0.7, 0.2)$) -- ($(J) + (0.7,-0.2)$) node [midway,xshift=1.2cm,text=black,text width=2.2cm,align=center] {\scriptsize{}\texttt{\%rbp} del caller de \texttt{f}, \texttt{main}\par(\texttt{\%rsp} inicial \texttt{- 8})};
-    \draw [decorate,decoration={brace}]
-        ($(H) + (-1, .175)$) -- ($(H) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} inicial};
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Diagrama de la pila cuando se está ejecutando \texttt{f} (después del prólogo, antes del epílogo)}
-\label{fig:pila_16}
+\begin{figure}
+	\centering
+	\begin{adjustbox}{totalheight = .97\textheight}
+		\begin{tblr}{
+				colspec={Q[r, colsep=3pt]|c|m{1.25cm}m{2cm}}, 
+				hlines = {2}{dashed},
+				hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
+				vline{2-3} = {2-9}{1pt,violet},
+				vline{2-3} = {10-17}{1pt,red}, 
+				vline{2-3} = {18-25}{1pt,blue}, 
+				vline{2-3} = {26-33}{1pt,green}, 
+				vline{2-3} = {34-40}{1pt,orange}, 
+				rulesep = 0pt,
+				cell{2-9}{2} = {bg=violet!10},
+				cell{10-18}{2} = {bg=red!10},
+				cell{18-25}{2} = {bg=blue!10},
+				cell{26-33}{2} = {bg=green!10},
+				cell{34-40}{2} = {bg=orange!10},
+				rowsep = 1pt,
+			}
+			\tikzmarknode{H}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ & & \SetCell[r=41]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
+			\SetHline{2}{1pt, violet}
+			\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbp} del caller de \texttt{main}} \\
+			\\
+			\\
+			\\
+			\\
+			\\
+			\\
+			\texttt{\scriptsize0x7fffffffebc0} & \\
+			\SetHline[1]{2}{1pt, violet}
+			\SetHline[2]{2}{1pt, red}
+			\texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{A}{\texttt{0x00}} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			\texttt{\scriptsize0x7fffffffebb8} & \tikzmarknode{B}{\texttt{0x08}} \\
+			\SetHline[1]{2}{1pt, red}
+			\SetHline[2]{2}{1pt, blue}
+			\texttt{\scriptsize0x7fffffffebb7} & \tikzmarknode{C}{\texttt{0x00}} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			\texttt{\scriptsize0x7fffffffebb0} & \tikzmarknode{D}{\texttt{0x07}} \\
+			\SetHline[1]{2}{1pt, blue}
+			\SetHline[2]{2}{1pt, green}
+			\texttt{\scriptsize0x7fffffffebaf} & \tikzmarknode{E}{\texttt{0x00}} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x40} \\
+			& \texttt{0x40} \\
+			\texttt{\scriptsize0x7fffffffeba8} & \tikzmarknode{F}{\texttt{0x28}} \\
+			\SetHline[1]{2}{1pt, green}
+			\SetHline[2]{2}{1pt, orange}
+			\texttt{\scriptsize0x7fffffffeba7} & \tikzmarknode{I}{\texttt{0x7F}} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xEB} \\
+			\texttt{\scriptsize0x7fffffffeba0} & \tikzmarknode{J}{\texttt{0xC0}} \\
+			\SetHline{2}{1pt, orange}
+			& $\vdots$ \\
+		\end{tblr}
+		\begin{tikzpicture}[remember picture, overlay]
+			\draw [thick,decorate,decoration={brace},red]
+			($(A) + (0.7, 0.2)$) -- ($(B) + (0.7,-0.2)$) node [midway,xshift=0.65cm,text=black] {\small\mintinline{c}{int h}};
+			\draw [thick,decorate,decoration={brace},blue]
+			($(C) + (0.7, 0.2)$) -- ($(D) + (0.7,-0.2)$) node [midway,xshift=0.65cm,text=black] {\small\mintinline{c}{int g}};
+			\draw [thick,decorate,decoration={brace},green]
+			($(E) + (0.7, 0.2)$) -- ($(F) + (0.7,-0.2)$) node [midway,xshift=1.05cm,text=black,text width=2cm,align=center] {\small{}Dirección de retorno};
+			\draw [thick,decorate,decoration={brace},orange]
+			($(I) + (0.7, 0.2)$) -- ($(J) + (0.7,-0.2)$) node [midway,xshift=1.2cm,text=black,text width=2.2cm,align=center] {\scriptsize{}\texttt{\%rbp} del caller de \texttt{f}, \texttt{main}\par(\texttt{\%rsp} inicial \texttt{- 8})};
+			\draw [decorate,decoration={brace}]
+			($(H) + (-1, .175)$) -- ($(H) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} inicial};
+		\end{tikzpicture}
+	\end{adjustbox}
+	\caption{Diagrama de la pila cuando se está ejecutando \texttt{f} (después del prólogo, antes del epílogo)}
+	\label{fig:pila_16}
 \end{figure}
 
 \textbf{Aclaramos una serie de puntos:}
 
 \begin{itemize}
-    \setlength\itemsep{0.5em}
-    \item A pesar de estar almacenando números \mintinline{c}{int} (tamaño \texttt{long}) que ocupan 4 bytes, en la pila ocupan 8. Esto surge de la convención de llamada antes mencionada: en efecto, en el \textit{AMD64 System V ABI}, se indica que los argumentos pasados por memoria a una función\footnote{Un argumento puede ser pasado por memoria a una función tanto ser del tipo ``entero'' y haber ocupado todos los registros disponibles para pasar argumentos de este tipo, o bien porque el tipo de dato que se necesita pasar a la función necesariamente se debe pasar por la memoria según la especificación. Ver \textit{AMD64 System V ABI}, v1.0, Sección 3.2.3.} se pushean al stack como \textit{eightbytes}, es decir, como elementos de 64 bits (8 bytes).
-
-        En cuanto a la \textcolor{green}{dirección de retorno de la función}, y la dirección de \texttt{\%rbp} pusheado al stack al comienzo de una función (en este caso, en las funciones \textcolor{violet}{\texttt{main}} y \textcolor{orange}{\texttt{f}}), se encuentran de forma similar especificados en la convención que deben ocupar 8 bytes en el stack. Además, al tratarse de direcciones de memoria, pueden tener un tamaño que requiera de los 64 bits con los que se los almacena en la pila, en el contexto de la arquitectura x86-64.\footnote{\textit{AMD64 System V ABI}, v1.0, Figura 3.3.}.
-
-    \item Como en x86-64 se utiliza la convención \textit{Little-Endian} para el almacenamiento de los valores en el stack, los bytes que conforman los números pusheados a la pila se almacenan del menos al más significativo, para direcciones de memoria crecientes. Es decir, si bien la pila crece hacia direcciones de memoria decrecientes, la operación \mintinline{asm}{push} copia valores a la pila realizando el equivalente a decrementar el registro \texttt{\%rsp} de forma correspondiente al tamaño del valor a almacenar (que al tratarse del stack, deberían ser 8 bytes), y luego ejecutando un \mintinline{asm}{mov}, el cual bajo la convención \textit{Little-Endian} almacena los bytes de menos a más significativos en posiciones de memoria menores a mayores, respectivamente.
-
-    \item La \textcolor{green}{dirección de retorno} se encuentra en la pila \textbf{después} de los \gradientRGB{argumentos}{255,0,0}{0,0,255} que se le pasan a la función (en direcciones de memoria más bajas), mientras se ejecuta \texttt{f}. Esto se debe a que primero se pushean los \gradientRGB{argumentos}{255,0,0}{0,0,255} que se pasan a la función en la pila, y \textbf{luego} se ejecuta la instrucción \mintinline{asm}{call}, la cual agrega al final de la pila, la \textcolor{green}{dirección de retorno} de \texttt{f} a la instrucción siguiente a \mintinline{asm}{call}.
-
-
-    \item Para el \textcolor{orange}{\texttt{\%rbp} almacenado por la función \texttt{f}} después de ser llamada, dijimos que éste se corresponde con el proveniente del llamante (caller), que en este caso es \texttt{main}. Tal como aclaramos en el diagrama, éste valor debe ser igual al valor inicial del registro \texttt{\%rsp} al iniciar el programa, disminuido en 8 unidades. 
-
-        El motivo de esto es que al compilar \textbf{sin} la flag \texttt{-fomit-frame-pointer}, al comienzo de cada una de las funciones se almacena en el stack el valor del registro \texttt{\%rbp} de la función que lo llamó, con el fin de preservarlo (pues es \textit{callee saved}), seguido de establecer el registro en el valor actual de \texttt{\%rsp}, para poder demarcar su ``porción'' de la pila. Al ocurrir esto en \texttt{main}, se almacena el \textcolor{violet}{\texttt{\%rbp} de su caller en la pila}, \textbf{decrementándose el valor de \renewcommand{\ttdefault}{pcr}\texttt{\%rsp} en 8 unidades por haber insertado un nuevo elemento en el stack}. Luego, es este \textbf{valor decrementado} el que asume \texttt{\%rbp} en el contexto de \texttt{main}. Así, cuando posteriormente se llame a la función \texttt{f}, al \textcolor{orange}{almacenar en el stack el valor del registro \texttt{\%rbp}}, éste será el valor de \texttt{\%rsp} inicial recibido en \texttt{main}, corrido en 8 unidades menos por haber insertado un elemento en la pila antes.
-
-    Intuitivamente, si el objetivo es que cada función pueda demarcar su propia porción de la pila (para luego trabajar con mayor facilidad sobre los valores que la función guarde en ella), esto tiene sentido. En efecto, de esta forma no es necesario considerar el espacio ocupado por el valor de \texttt{\%rbp} del llamante, que meramente se pushea en el stack al comienzo de la función pues es su responsabilidad preservarlo (y que luego se restaurará al final de la misma).
+	\setlength\itemsep{0.5em}
+	\item A pesar de estar almacenando números \mintinline{c}{int} (tamaño \texttt{long}) que ocupan 4 bytes, en la pila ocupan 8. Esto surge de la convención de llamada antes mencionada: en efecto, en el \textit{AMD64 System V ABI}, se indica que los argumentos pasados por memoria a una función\footnote{Un argumento puede ser pasado por memoria a una función tanto ser del tipo ``entero'' y haber ocupado todos los registros disponibles para pasar argumentos de este tipo, o bien porque el tipo de dato que se necesita pasar a la función necesariamente se debe pasar por la memoria según la especificación. Ver \textit{AMD64 System V ABI}, v1.0, Sección 3.2.3.} se pushean al stack como \textit{eightbytes}, es decir, como elementos de 64 bits (8 bytes).
+	
+	En cuanto a la \textcolor{green}{dirección de retorno de la función}, y la dirección de \texttt{\%rbp} pusheado al stack al comienzo de una función (en este caso, en las funciones \textcolor{violet}{\texttt{main}} y \textcolor{orange}{\texttt{f}}), se encuentran de forma similar especificados en la convención que deben ocupar 8 bytes en el stack. Además, al tratarse de direcciones de memoria, pueden tener un tamaño que requiera de los 64 bits con los que se los almacena en la pila, en el contexto de la arquitectura x86-64.\footnote{\textit{AMD64 System V ABI}, v1.0, Figura 3.3.}.
+	
+	\item Como en x86-64 se utiliza la convención \textit{Little-Endian} para el almacenamiento de los valores en el stack, los bytes que conforman los números pusheados a la pila se almacenan del menos al más significativo, para direcciones de memoria crecientes. Es decir, si bien la pila crece hacia direcciones de memoria decrecientes, la operación \mintinline{asm}{push} copia valores a la pila realizando el equivalente a decrementar el registro \texttt{\%rsp} de forma correspondiente al tamaño del valor a almacenar (que al tratarse del stack, deberían ser 8 bytes), y luego ejecutando un \mintinline{asm}{mov}, el cual bajo la convención \textit{Little-Endian} almacena los bytes de menos a más significativos en posiciones de memoria menores a mayores, respectivamente.
+	
+	\item La \textcolor{green}{dirección de retorno} se encuentra en la pila \textbf{después} de los \gradientRGB{argumentos}{255,0,0}{0,0,255} que se le pasan a la función (en direcciones de memoria más bajas), mientras se ejecuta \texttt{f}. Esto se debe a que primero se pushean los \gradientRGB{argumentos}{255,0,0}{0,0,255} que se pasan a la función en la pila, y \textbf{luego} se ejecuta la instrucción \mintinline{asm}{call}, la cual agrega al final de la pila, la \textcolor{green}{dirección de retorno} de \texttt{f} a la instrucción siguiente a \mintinline{asm}{call}.
+	
+	
+	\item Para el \textcolor{orange}{\texttt{\%rbp} almacenado por la función \texttt{f}} después de ser llamada, dijimos que éste se corresponde con el proveniente del llamante (caller), que en este caso es \texttt{main}. Tal como aclaramos en el diagrama, éste valor debe ser igual al valor inicial del registro \texttt{\%rsp} al iniciar el programa, disminuido en 8 unidades. 
+	
+	El motivo de esto es que al compilar \textbf{sin} la flag \texttt{-fomit-frame-pointer}, al comienzo de cada una de las funciones se almacena en el stack el valor del registro \texttt{\%rbp} de la función que lo llamó, con el fin de preservarlo (pues es \textit{callee saved}), seguido de establecer el registro en el valor actual de \texttt{\%rsp}, para poder demarcar su ``porción'' de la pila. Al ocurrir esto en \texttt{main}, se almacena el \textcolor{violet}{\texttt{\%rbp} de su caller en la pila}, \textbf{decrementándose el valor de \renewcommand{\ttdefault}{pcr}\texttt{\%rsp} en 8 unidades por haber insertado un nuevo elemento en el stack}. Luego, es este \textbf{valor decrementado} el que asume \texttt{\%rbp} en el contexto de \texttt{main}. Así, cuando posteriormente se llame a la función \texttt{f}, al \textcolor{orange}{almacenar en el stack el valor del registro \texttt{\%rbp}}, éste será el valor de \texttt{\%rsp} inicial recibido en \texttt{main}, corrido en 8 unidades menos por haber insertado un elemento en la pila antes.
+	
+	Intuitivamente, si el objetivo es que cada función pueda demarcar su propia porción de la pila (para luego trabajar con mayor facilidad sobre los valores que la función guarde en ella), esto tiene sentido. En efecto, de esta forma no es necesario considerar el espacio ocupado por el valor de \texttt{\%rbp} del llamante, que meramente se pushea en el stack al comienzo de la función pues es su responsabilidad preservarlo (y que luego se restaurará al final de la misma).
 \end{itemize}
 
 \begin{center}
-\begin{comentario}
-    Comprobamos la correctitud de nuestro diagrama usando \texttt{gdb} en el ejecutable compilado a partir del código provisto. Además de usar el comando \texttt{si} como fue sugerido, nos fue también útil visualizar el stack con el comando \texttt{x/[n]xb \$rsp}, aprovechando que la pila, al crecer hacia direcciones de memoria decrecientes, podemos usar valores de \texttt{n} positivos (y en múltiplos de 8) para ver todos los valores necesarios en ella, en orden.
-
-    Otro comando útil es \texttt{layout asm}, el cual permite visualizar la instrucción que se está ejecutando en un momento determinado mientras se avanzan por ellas con \texttt{si}, proveyendo una vista más clara del programa para poder entender los cambios en el stack a medida que se ejecuta el programa.
-\end{comentario}
+	\begin{comentario}
+		Comprobamos la correctitud de nuestro diagrama usando \texttt{gdb} en el ejecutable compilado a partir del código provisto. Además de usar el comando \texttt{si} como fue sugerido, nos fue también útil visualizar el stack con el comando \texttt{x/[n]xb \$rsp}, aprovechando que la pila, al crecer hacia direcciones de memoria decrecientes, podemos usar valores de \texttt{n} positivos (y en múltiplos de 8) para ver todos los valores necesarios en ella, en orden.
+		
+		Otro comando útil es \texttt{layout asm}, el cual permite visualizar la instrucción que se está ejecutando en un momento determinado mientras se avanzan por ellas con \texttt{si}, proveyendo una vista más clara del programa para poder entender los cambios en el stack a medida que se ejecuta el programa.
+	\end{comentario}
 \end{center}
 
 \section*{17)}
@@ -322,88 +532,88 @@ El diagrama del estado de la pila antes de ejecutarse el epílogo de cálculo re
 
 Cabe aclarar que el sector \textcolor{red}{rojo} contiene \texttt{***} ya que desconocemos los valores que hay allí. Particularmente, porque no conocemos las instrucciones entre \texttt{0x0000000000401160} y \texttt{0x00000000004011a5}. Luego veremos más adelante en el ítem \hyperref[sec:18d]{\textbf{d)}} sobre las potenciales instrucciones entre las direcciones de memoria mencionadas, y un posible diagrama de la pila para ese caso.
 
-    \begin{figure}
-    \centering
-    \begin{adjustbox}{totalheight = .97\textheight}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|c|m{4.5cm}m{2cm}}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,26,34,42,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            vline{2-3} = {10-25}{1pt,red}, 
-            vline{2-3} = {26-33}{1pt,blue}, 
-            vline{2-3} = {34-41}{1pt,green}, 
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            cell{10-25}{2} = {bg=red!10},
-            cell{26-33}{2} = {bg=blue!10},
-            cell{34-41}{2} = {bg=green!10},
-            rowsep = 1pt,
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=42]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
-        \SetHline{2}{1pt, violet}
-    \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c}\rotatebox[origin=c]{90}{\small\parbox{4cm}{\centering\texttt{\%rbp} del \textit{caller} del\\llamante de \texttt{calculo}}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \texttt{\scriptsize0x7fffffffebc0} & \\
-        \SetHline[1]{2}{1pt, violet}
-        \SetHline[2]{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{18b_2a}{\texttt{***}} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-                                           & \texttt{***} \\
-        \tikzmarknode{18b_ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb0}}} & \tikzmarknode{18b_2b}{\texttt{***}} \\
-        \SetHline[1]{2}{1pt, red}
-        \SetHline[2]{2}{1pt, blue}
-        \texttt{\scriptsize0x7fffffffebaf} & \tikzmarknode{18b_3a}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x40} \\
-                                           & \texttt{0x11} \\
-        \texttt{\scriptsize0x7fffffffeba8} & \tikzmarknode{18b_3b}{\texttt{0xAA}} \\
-        \SetHline[1]{2}{1pt, blue}
-        \SetHline[2]{2}{1pt, green}
-        \texttt{\scriptsize0x7fffffffeba7} & \tikzmarknode{18b_4a}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x7F} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xFF} \\
-                                           & \texttt{0xEB} \\
-        \texttt{\scriptsize0x7fffffffeba0} & \tikzmarknode{18b_4b}{\texttt{0xC0}} \\
-        \SetHline{2}{1pt, green}
-                                           & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-    \draw [thick,decorate,decoration={brace},red]
-        ($(18b_2a) + (0.7, 0.2)$) -- ($(18b_2b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small\mintinline{asm}|sub $0x10, %rsp|\\\small\texttt{(@ 0x0000000000401160)}};
-    \draw [thick,decorate,decoration={brace},blue]
-        ($(18b_3a) + (0.7, 0.2)$) -- ($(18b_3b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small{}\mintinline{asm}|call 0x401106| \texttt{<calculo>}\\\small\texttt{(@ 0x00000000004011a5)}\\\small(dirección de retorno)};
-    \draw [thick,decorate,decoration={brace},green]
-        ($(18b_4a) + (0.7, 0.2)$) -- ($(18b_4b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small{}\mintinline{asm}{pushq %rbp} \texttt{(@ <calculo>)}\\\small(se guarda el \texttt{\%rbp} antes\\\small{}del llamado a \texttt{calculo})};
-    \draw [decorate,decoration={brace}]
-        ($(18b_ini) + (-1, .175)$) -- ($(18b_ini) + (1, .175)$) node[midway,yshift=.65cm] {\scriptsize\parbox{2cm}{\centering\texttt{\%rsp} antes del llamado a \texttt{calculo}}};
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Diagrama de la pila antes de ejecutarse el epílogo de \texttt{calculo}}
-\label{fig:pila_18b}
+\begin{figure}
+	\centering
+	\begin{adjustbox}{totalheight = .97\textheight}
+		\begin{tblr}{
+				colspec={Q[r, colsep=3pt]|c|m{4.5cm}m{2cm}}, 
+				hlines = {2}{dashed},
+				hline{1,2,10,26,34,42,Z} = {2}{0pt},
+				vline{2-3} = {2-9}{1pt,violet},
+				vline{2-3} = {10-25}{1pt,red}, 
+				vline{2-3} = {26-33}{1pt,blue}, 
+				vline{2-3} = {34-41}{1pt,green}, 
+				rulesep = 0pt,
+				cell{2-9}{2} = {bg=violet!10},
+				cell{10-25}{2} = {bg=red!10},
+				cell{26-33}{2} = {bg=blue!10},
+				cell{34-41}{2} = {bg=green!10},
+				rowsep = 1pt,
+			}
+			\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=42]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
+			\SetHline{2}{1pt, violet}
+			\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c}\rotatebox[origin=c]{90}{\small\parbox{4cm}{\centering\texttt{\%rbp} del \textit{caller} del\\llamante de \texttt{calculo}}} \\
+			\\
+			\\
+			\\
+			\\
+			\\
+			\\
+			\texttt{\scriptsize0x7fffffffebc0} & \\
+			\SetHline[1]{2}{1pt, violet}
+			\SetHline[2]{2}{1pt, red}
+			\texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{18b_2a}{\texttt{***}} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			& \texttt{***} \\
+			\tikzmarknode{18b_ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb0}}} & \tikzmarknode{18b_2b}{\texttt{***}} \\
+			\SetHline[1]{2}{1pt, red}
+			\SetHline[2]{2}{1pt, blue}
+			\texttt{\scriptsize0x7fffffffebaf} & \tikzmarknode{18b_3a}{\texttt{0x00}} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x00} \\
+			& \texttt{0x40} \\
+			& \texttt{0x11} \\
+			\texttt{\scriptsize0x7fffffffeba8} & \tikzmarknode{18b_3b}{\texttt{0xAA}} \\
+			\SetHline[1]{2}{1pt, blue}
+			\SetHline[2]{2}{1pt, green}
+			\texttt{\scriptsize0x7fffffffeba7} & \tikzmarknode{18b_4a}{\texttt{0x00}} \\
+			& \texttt{0x00} \\
+			& \texttt{0x7F} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xFF} \\
+			& \texttt{0xEB} \\
+			\texttt{\scriptsize0x7fffffffeba0} & \tikzmarknode{18b_4b}{\texttt{0xC0}} \\
+			\SetHline{2}{1pt, green}
+			& $\vdots$ \\
+		\end{tblr}
+		\begin{tikzpicture}[remember picture, overlay]
+			\draw [thick,decorate,decoration={brace},red]
+			($(18b_2a) + (0.7, 0.2)$) -- ($(18b_2b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small\mintinline{asm}|sub $0x10, %rsp|\\\small\texttt{(@ 0x0000000000401160)}};
+			\draw [thick,decorate,decoration={brace},blue]
+			($(18b_3a) + (0.7, 0.2)$) -- ($(18b_3b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small{}\mintinline{asm}|call 0x401106| \texttt{<calculo>}\\\small\texttt{(@ 0x00000000004011a5)}\\\small(dirección de retorno)};
+			\draw [thick,decorate,decoration={brace},green]
+			($(18b_4a) + (0.7, 0.2)$) -- ($(18b_4b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small{}\mintinline{asm}{pushq %rbp} \texttt{(@ <calculo>)}\\\small(se guarda el \texttt{\%rbp} antes\\\small{}del llamado a \texttt{calculo})};
+			\draw [decorate,decoration={brace}]
+			($(18b_ini) + (-1, .175)$) -- ($(18b_ini) + (1, .175)$) node[midway,yshift=.65cm] {\scriptsize\parbox{2cm}{\centering\texttt{\%rsp} antes del llamado a \texttt{calculo}}};
+		\end{tikzpicture}
+	\end{adjustbox}
+	\caption{Diagrama de la pila antes de ejecutarse el epílogo de \texttt{calculo}}
+	\label{fig:pila_18b}
 \end{figure}
 
 \subsection*{c)}
@@ -426,67 +636,67 @@ Con esto en cuenta, considerando que también deben pasarse por argumento el res
 De hecho, compilando dicho código (usando \mintinline{asm}{call calculo} directamente) con el código en el \cref{lst:ej18_a.s} del ítem \hyperref[sec:18a]{\textbf{a)}}, obtenemos un programa funcional equivalente al dado en C al comienzo del enunciado del ejercicio.
 
 \begin{center}
-\begin{comentario}[width=.9\textwidth]
-    Un detalle a mencionar de dicho código es que, para poder pasar los valores de tipo flotante a la función (\mintinline{c}{float f} y \mintinline{c}{double g}), dado que no es posible utilizar valores inmediatos de tipo flotante, utilizamos en cambio su representación en IEEE 754 representada en hexadecimal. Así, la guardamos en memoria para después usar las instrucciones \mintinline{asm}{movss} o \mintinline{asm}{movsd} (según corresponda), y copiarla a los registros \texttt{\%xmm0} y \texttt{\%xmm1} respectivamente.
-
-    El motivo para copiar esta representación directamente a memoria en vez de usar registros, es porque tampoco disponemos de instrucciones en la arquitectura (dentro de lo que pudimos investigar), que permitan copiar directamente la representación a los registros de tipo flotante \texttt{\%xmm[n]}, o que permitan copiar de registros convencionales a los de tipo flotante. 
-
-    Para evitar reservar un espacio de memoria para este propósito, podríamos hacer uso de la pila, pero dado que sólo usaremos este espacio de forma temporal, aprovechamos a usar la \textit{zona roja} comprendida en los siguientes 128 bytes al \texttt{\%rsp}, ahorrándonos mover el puntero de pila innecesariamente.
-
-    Cabe aclarar también que para el caso del valor flotante de doble precisión, fue necesario primero guardar el valor inmediato de la representación a un registro, y luego copiar éste a la zona roja. Esto se debe a que, como hemos analizado en el ejercicio \textbf{5)} de la práctica, y en la teoría, la única instrucción que admite un valor de 64 bits como valor inmediato es \texttt{mov} en su variante \mintinline{asm}{movq}, lo cual resulta necesario pues un valor flotante de doble precisión ocupa, justamente, 8 bytes (64 bits).
-\end{comentario}
+	\begin{comentario}[width=.9\textwidth]
+		Un detalle a mencionar de dicho código es que, para poder pasar los valores de tipo flotante a la función (\mintinline{c}{float f} y \mintinline{c}{double g}), dado que no es posible utilizar valores inmediatos de tipo flotante, utilizamos en cambio su representación en IEEE 754 representada en hexadecimal. Así, la guardamos en memoria para después usar las instrucciones \mintinline{asm}{movss} o \mintinline{asm}{movsd} (según corresponda), y copiarla a los registros \texttt{\%xmm0} y \texttt{\%xmm1} respectivamente.
+		
+		El motivo para copiar esta representación directamente a memoria en vez de usar registros, es porque tampoco disponemos de instrucciones en la arquitectura (dentro de lo que pudimos investigar), que permitan copiar directamente la representación a los registros de tipo flotante \texttt{\%xmm[n]}, o que permitan copiar de registros convencionales a los de tipo flotante. 
+		
+		Para evitar reservar un espacio de memoria para este propósito, podríamos hacer uso de la pila, pero dado que sólo usaremos este espacio de forma temporal, aprovechamos a usar la \textit{zona roja} comprendida en los siguientes 128 bytes al \texttt{\%rsp}, ahorrándonos mover el puntero de pila innecesariamente.
+		
+		Cabe aclarar también que para el caso del valor flotante de doble precisión, fue necesario primero guardar el valor inmediato de la representación a un registro, y luego copiar éste a la zona roja. Esto se debe a que, como hemos analizado en el ejercicio \textbf{5)} de la práctica, y en la teoría, la única instrucción que admite un valor de 64 bits como valor inmediato es \texttt{mov} en su variante \mintinline{asm}{movq}, lo cual resulta necesario pues un valor flotante de doble precisión ocupa, justamente, 8 bytes (64 bits).
+	\end{comentario}
 \end{center}
 
 Así, a partir de lo explicado anteriormente, concluimos que \textbf{no} es necesaria la instrucción \mintinline{asm}{add $0x10, %rsp}, ya que la instrucción \mintinline{asm}{leave} se encargará de copiar el \texttt{\%rbp} al \texttt{\%rsp} y restaurar el \texttt{\%rbp} de la función llamante, eliminando efectivamente todos los elementos antes utilizados en la pila.\\
 
-    Finalmente, podemos reemplazar los \texttt{***} en la \autoref{fig:pila_18b} teniendo en cuenta los valores que pusheamos en el stack en el código de \cref{lst:ej18_d.s}, resultando un diagrama de la pila para el sector \textcolor{red}{rojo} como el de la \textbf{\autoref{fig:pila_18d}}.
+Finalmente, podemos reemplazar los \texttt{***} en la \autoref{fig:pila_18b} teniendo en cuenta los valores que pusheamos en el stack en el código de \cref{lst:ej18_d.s}, resultando un diagrama de la pila para el sector \textcolor{red}{rojo} como el de la \textbf{\autoref{fig:pila_18d}}.
 
-    \begin{figure}[h]
-    \captionsetup{justification = centering}
-    \centering
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|c|m{4.25cm}m{2cm}}, 
-            hlines = {2}{dashed},
-            hline{1,2,18,Z} = {2}{0pt},
-            vline{2-3} = {2-17}{1pt,red}, 
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=lime!10},
-            cell{10-17}{2} = {bg=teal!10},
-            rowsep = 1pt,
-        }
-        \texttt{\scriptsize0x7fffffffebc0} & $\vdots$ & & \SetCell[r=18]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
-        \SetHline{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{18d_2a}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \tikzmarknode{18d_push1}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x08} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \tikzmarknode{18d_push2}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-        \tikzmarknode{18d_ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb0}}} & \tikzmarknode{18d_2b}{\texttt{0x07}} \\
-        \SetCell{h} \SetHline{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebaf}            & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-    \draw [thick,decorate,decoration={brace},red]
-        ($(18d_2a) + (0.7, 0.2)$) -- ($(18d_2b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small\mintinline{asm}|sub $0x10, %rsp|\\\small\texttt{(@ 0x0000000000401160)}};
-    \draw [decorate,decoration={brace}]
-        ($(18d_ini) + (-1, .175)$) -- ($(18d_ini) + (1, .175)$) node[midway,yshift=.65cm] {\scriptsize\parbox{2cm}{\centering\texttt{\%rsp} antes del llamado a \texttt{calculo}}};
-    \draw [-latex, lime!75!black, thick]
-        ($(18d_push1) + (0.3, -0.275)$) -- ($(18d_push1) + (1.75, -0.275)$) node[text=black, right, align=center] {\scriptsize{}\mintinline{asm}{movq $8, 8(%rsp)}\\\scriptsize\texttt{(L7@\cref{lst:ej18_d.s})}};
-    \draw [-latex, teal!75!black, thick]
-        ($(18d_push2) + (0.3, -0.275)$) -- ($(18d_push2) + (1.75, -0.275)$) node[text=black, right, align=center, xshift=2pt] {\scriptsize{}\mintinline{asm}{movq $7, (%rsp)}\\\scriptsize\texttt{(L6@\cref{lst:ej18_d.s})}};
-\end{tikzpicture}
-\caption{Diagrama de la pila del sector \textcolor{red}{rojo} en la \autoref{fig:pila_18b} con los valores pusheados al stack en \cref{lst:ej18_d.s}}
-\label{fig:pila_18d}
+\begin{figure}[h]
+	\captionsetup{justification = centering}
+	\centering
+	\begin{tblr}{
+			colspec={Q[r, colsep=3pt]|c|m{4.25cm}m{2cm}}, 
+			hlines = {2}{dashed},
+			hline{1,2,18,Z} = {2}{0pt},
+			vline{2-3} = {2-17}{1pt,red}, 
+			rulesep = 0pt,
+			cell{2-9}{2} = {bg=lime!10},
+			cell{10-17}{2} = {bg=teal!10},
+			rowsep = 1pt,
+		}
+		\texttt{\scriptsize0x7fffffffebc0} & $\vdots$ & & \SetCell[r=18]{c} \tikz\draw[-latex, very thick](0,0)--node[midway, text width = 2cm, align = center, fill = white]{\small{}Direcciones de memoria crecientes}(0,6); \\
+		\SetHline{2}{1pt, red}
+		\texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{18d_2a}{\texttt{0x00}} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \tikzmarknode{18d_push1}{\texttt{0x00}} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \texttt{0x08} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \tikzmarknode{18d_push2}{\texttt{0x00}} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		& \texttt{0x00} \\
+		\tikzmarknode{18d_ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb0}}} & \tikzmarknode{18d_2b}{\texttt{0x07}} \\
+		\SetCell{h} \SetHline{2}{1pt, red}
+		\texttt{\scriptsize0x7fffffffebaf}            & $\vdots$ \\
+	\end{tblr}
+	\begin{tikzpicture}[remember picture, overlay]
+		\draw [thick,decorate,decoration={brace},red]
+		($(18d_2a) + (0.7, 0.2)$) -- ($(18d_2b) + (0.7,-0.2)$) node [midway,xshift=2.2cm,text=black,align=center] {\small\mintinline{asm}|sub $0x10, %rsp|\\\small\texttt{(@ 0x0000000000401160)}};
+		\draw [decorate,decoration={brace}]
+		($(18d_ini) + (-1, .175)$) -- ($(18d_ini) + (1, .175)$) node[midway,yshift=.65cm] {\scriptsize\parbox{2cm}{\centering\texttt{\%rsp} antes del llamado a \texttt{calculo}}};
+		\draw [-latex, lime!75!black, thick]
+		($(18d_push1) + (0.3, -0.275)$) -- ($(18d_push1) + (1.75, -0.275)$) node[text=black, right, align=center] {\scriptsize{}\mintinline{asm}{movq $8, 8(%rsp)}\\\scriptsize\texttt{(L7@\cref{lst:ej18_d.s})}};
+		\draw [-latex, teal!75!black, thick]
+		($(18d_push2) + (0.3, -0.275)$) -- ($(18d_push2) + (1.75, -0.275)$) node[text=black, right, align=center, xshift=2pt] {\scriptsize{}\mintinline{asm}{movq $7, (%rsp)}\\\scriptsize\texttt{(L6@\cref{lst:ej18_d.s})}};
+	\end{tikzpicture}
+	\caption{Diagrama de la pila del sector \textcolor{red}{rojo} en la \autoref{fig:pila_18b} con los valores pusheados al stack en \cref{lst:ej18_d.s}}
+	\label{fig:pila_18d}
 \end{figure}
 
 \section*{19)}
@@ -510,13 +720,13 @@ Resulta que el orden de evaluación de los argumentos en C \textbf{no se encuent
 Dado que venimos utilizando \texttt{gcc} para prácticamente todas las tareas de compilación de nuestros programas hasta el momento, consideraremos los cambios de la variable \mintinline{c}{int a} en base al comportamiento observado al compilar el programa visto con este compilador:
 
 \begin{itemize}
-    \item Inicialmente vale \texttt{a = 0x7fffffff}. Luego, como se evalúa primero \texttt{foo2()} en el \texttt{printf} dentro de \texttt{main}, al ejecutarse se realiza la operación \texttt{a=a+b} sobre \texttt{a}. Como \texttt{b} está inicializado como \texttt{b=1}, se incrementa el valor de \texttt{a} en una unidad, valiendo ahora {\renewcommand{\ttdefault}{pcr}\textbf{\texttt{a = 0x80000000}}} (valor de retorno de \texttt{foo2()}). 
-
-    Al estar trabajando con enteros de 32 bits (tamaño \texttt{long}), esta suma lleva a que el bit más significativo del resultado esté encendido tras aplicar la operación, mientras que originalmente éste se encontraba en \texttt{0} para ambos operandos. De esta forma, tras realizar la suma, se levanta la bandera \fbox{\texttt{OF = 1}}. Por otro lado, la suma no produjo ningún acarreo fuera de los 32 bits de la representación de los operandos, entonces después de la suma queda \fbox{\texttt{CF = 0}}.
-    
-\item Para la segunda suma sobre \texttt{a} que sucede en la función \texttt{foo1()}, vale antes \texttt{a = 0x80000000} de la anterior operación. En esta función, se lleva a cabo la suma \texttt{a = a+(b\char60\char60{}31)}. Como \texttt{b} se inicializa en \texttt{b=1} (y no lo hemos modificado), resulta \texttt{b\char60\char60{}31 = 0x80000000}. Entonces, ambos operandos valen lo mismo, y ambos están formados por todos \texttt{0}s, excepto en su bit más significativo donde valen \texttt{1}, obteniéndose {\renewcommand{\ttdefault}{pcr}\textbf{\texttt{a = 0x00000000}}} al truncar a 32 bits de la representación del resultado (por ser \mintinline{c}{int}). Este es el valor de retorno de \texttt{foo1()}.
-
-    Queda entonces claro que la suma conllevó un acarreo por fuera de los 32 bits de su representación, valiendo entonces \fbox{\texttt{CF = 1}} tras la operación. Mientras, como los bits más significativos de ambos operandos estaban encendidos respectivamente, y el bit más significativo del resultado obtenido resulta \texttt{0}, vale por otro lado, \fbox{\texttt{OF = 1}}.
+	\item Inicialmente vale \texttt{a = 0x7fffffff}. Luego, como se evalúa primero \texttt{foo2()} en el \texttt{printf} dentro de \texttt{main}, al ejecutarse se realiza la operación \texttt{a=a+b} sobre \texttt{a}. Como \texttt{b} está inicializado como \texttt{b=1}, se incrementa el valor de \texttt{a} en una unidad, valiendo ahora {\renewcommand{\ttdefault}{pcr}\textbf{\texttt{a = 0x80000000}}} (valor de retorno de \texttt{foo2()}). 
+	
+	Al estar trabajando con enteros de 32 bits (tamaño \texttt{long}), esta suma lleva a que el bit más significativo del resultado esté encendido tras aplicar la operación, mientras que originalmente éste se encontraba en \texttt{0} para ambos operandos. De esta forma, tras realizar la suma, se levanta la bandera \fbox{\texttt{OF = 1}}. Por otro lado, la suma no produjo ningún acarreo fuera de los 32 bits de la representación de los operandos, entonces después de la suma queda \fbox{\texttt{CF = 0}}.
+	
+	\item Para la segunda suma sobre \texttt{a} que sucede en la función \texttt{foo1()}, vale antes \texttt{a = 0x80000000} de la anterior operación. En esta función, se lleva a cabo la suma \texttt{a = a+(b\char60\char60{}31)}. Como \texttt{b} se inicializa en \texttt{b=1} (y no lo hemos modificado), resulta \texttt{b\char60\char60{}31 = 0x80000000}. Entonces, ambos operandos valen lo mismo, y ambos están formados por todos \texttt{0}s, excepto en su bit más significativo donde valen \texttt{1}, obteniéndose {\renewcommand{\ttdefault}{pcr}\textbf{\texttt{a = 0x00000000}}} al truncar a 32 bits de la representación del resultado (por ser \mintinline{c}{int}). Este es el valor de retorno de \texttt{foo1()}.
+	
+	Queda entonces claro que la suma conllevó un acarreo por fuera de los 32 bits de su representación, valiendo entonces \fbox{\texttt{CF = 1}} tras la operación. Mientras, como los bits más significativos de ambos operandos estaban encendidos respectivamente, y el bit más significativo del resultado obtenido resulta \texttt{0}, vale por otro lado, \fbox{\texttt{OF = 1}}.
 \end{itemize}
 
 
@@ -528,260 +738,260 @@ Consideremos que antes de llamarse a la función \texttt{main} vale \texttt{\%rs
 
 Entonces, la evolución de la pila en el programa resulta como en la \textbf{\autoref{fig:pilas_19d}}.
 
-    \begin{figure}
-    \centering
-    \begin{adjustbox}{width = \textwidth}
-        \begin{lrbox}{\stepone}
-            \begin{tblr}{
-                colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{0.05cm}}, 
-                rows={3em},
-                hline{2} = {2}{1pt},
-                rulesep = 0pt,
-                rowsep = 1pt,
-            }
-                \SetCell{f} \tikzmarknode{ej19d_1-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ &  \\
-                \SetCell{h} \texttt{\scriptsize0x7fffffffebc7} & $\vdots$ \\
-            \end{tblr}
-            \begin{tikzpicture}[remember picture, overlay]
-                \draw [decorate,decoration={brace}]
-                    ($(ej19d_1-ini) + (-1, .175)$) -- ($(ej19d_1-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} inicial};
-            \end{tikzpicture}
-        \end{lrbox}
-
-        \begin{lrbox}{\steptwo}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            rowsep = 1pt,
-            cell{Z}{1} = {h},
-            cell{1}{1} = {f},
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \tikzmarknode{ej19d_2-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-    \draw [decorate,decoration={brace}]
-        ($(ej19d_2-ini) + (-1, .175)$) -- ($(ej19d_2-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-\end{tikzpicture}
-    \end{lrbox}
-
-       \begin{lrbox}{\stepthree}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{1.25cm}}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            vline{2-3} = {10-17}{1pt,red}, 
-            %vline{2-3} = {18-25}{1pt,blue}, 
-            %vline{2-3} = {26-33}{1pt,green}, 
-            %vline{2-3} = {34-40}{1pt,orange}, 
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            cell{10-17}{2} = {bg=red!10},
-            %cell{18-25}{2} = {bg=blue!10},
-            %cell{26-33}{2} = {bg=green!10},
-            %cell{34-40}{2} = {bg=orange!10},
-            rowsep = 1pt,
-            cell{Z}{1} = {h},
-            cell{1}{1} = {f},
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ &  \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \texttt{\scriptsize0x7fffffffebc0} & \\
-        \SetHline[1]{2}{1pt, violet}
-        \SetHline[2]{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{ej19d_3-2a}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x40} \\
-                                           & \texttt{0x40} \\
-        \tikzmarknode{ej19d_3-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb8}}} & \tikzmarknode{ej19d_3-2b}{\texttt{0x28}} \\
-        \SetHline[1]{2}{1pt, red}
-        \texttt{\scriptsize0x7fffffffebb7} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw [thick,decorate,decoration={brace},red]
-            ($(ej19d_3-2a) + (0.7, 0.2)$) -- ($(ej19d_3-2b) + (0.7,-0.2)$) node [midway,xshift=1cm,text=black,align=center,text width = 2cm] {\small{}Dirección de retorno de \texttt{foo2}};
-        \draw [decorate,decoration={brace}]
-            ($(ej19d_3-ini) + (-1, .175)$) -- ($(ej19d_3-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-    \end{tikzpicture}
-    \end{lrbox}
-
-    \begin{lrbox}{\stepfour}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            rowsep = 1pt,
-            cell{Z}{1} = {h},
-            cell{1}{1} = {f},
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \tikzmarknode{ej19d_4-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw [decorate,decoration={brace}]
-            ($(ej19d_4-ini) + (-1, .175)$) -- ($(ej19d_4-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-    \end{tikzpicture}
-    \end{lrbox}
-
-    \begin{lrbox}{\stepfive}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{1.25cm}}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            vline{2-3} = {10-17}{1pt,blue}, 
-            %vline{2-3} = {18-25}{1pt,blue}, 
-            %vline{2-3} = {26-33}{1pt,green}, 
-            %vline{2-3} = {34-40}{1pt,orange}, 
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            cell{10-17}{2} = {bg=blue!10},
-            %cell{18-25}{2} = {bg=blue!10},
-            %cell{26-33}{2} = {bg=green!10},
-            %cell{34-40}{2} = {bg=orange!10},
-            rowsep = 1pt,
-            cell{Z}{1} = {h},
-            cell{1}{1} = {f},
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ &  \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \texttt{\scriptsize0x7fffffffebc0} & \\
-        \SetHline[1]{2}{1pt, violet}
-        \SetHline[2]{2}{1pt, blue}
-        \texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{ej19d_5-2a}{\texttt{0x00}} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x00} \\
-                                           & \texttt{0x40} \\
-                                           & \texttt{0x40} \\
-        \tikzmarknode{ej19d_5-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb8}}} & \tikzmarknode{ej19d_5-2b}{\texttt{0x38}} \\
-        \SetHline[1]{2}{1pt,blue}
-        \texttt{\scriptsize0x7fffffffebb7} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw [thick,decorate,decoration={brace},blue]
-            ($(ej19d_5-2a) + (0.7, 0.2)$) -- ($(ej19d_5-2b) + (0.7,-0.2)$) node [midway,xshift=1cm,text=black,align=center,text width = 2cm] {\small{}Dirección de retorno de \texttt{foo1}};
-        \draw [decorate,decoration={brace}]
-            ($(ej19d_5-ini) + (-1, .175)$) -- ($(ej19d_5-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-    \end{tikzpicture}
-    \end{lrbox}
-
-    \begin{lrbox}{\stepsix}
-        \begin{tblr}{
-            colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
-            hlines = {2}{dashed},
-            hline{1,2,10,Z} = {2}{0pt},
-            vline{2-3} = {2-9}{1pt,violet},
-            rulesep = 0pt,
-            cell{2-9}{2} = {bg=violet!10},
-            rowsep = 1pt,
-            cell{Z}{1} = {h},
-            cell{1}{1} = {f},
-        }
-        \texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \\
-        \tikzmarknode{ej19d_6-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
-        \SetHline{2}{1pt, violet}
-        \texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw [decorate,decoration={brace}]
-            ($(ej19d_6-ini) + (-1, .175)$) -- ($(ej19d_6-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-    \end{tikzpicture}
-    \end{lrbox}
-
-    \begin{lrbox}{\stepseven}
-    \begin{tblr}{
-        colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
-        rows={3em},
-        hline{2} = {2}{1pt},
-        rulesep = 0pt,
-        rowsep = 1pt,
-    }
-        \SetCell{f} \tikzmarknode{ej19d_7-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ &  \\
-        \SetCell{h} \texttt{\scriptsize0x7fffffffebc7} & $\vdots$ \\
-    \end{tblr}
-    \begin{tikzpicture}[remember picture, overlay]
-        \draw [decorate,decoration={brace}]
-            ($(ej19d_7-ini) + (-1, .175)$) -- ($(ej19d_7-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
-    \end{tikzpicture}
-    \end{lrbox}
-
-    \begin{lrbox}{\ssevenlabel}
-    \mintinline{asm}{popq %rbx}
-    \end{lrbox}
-    \begin{tikzpicture}
-        \node (step1) at (0,0) {\usebox\stepone};
-        \node (step2) at (8.1,0) {\usebox\steptwo};
-        \node (step3) at (17,0) {\usebox\stepthree};
-        \node (step4) at (0,-10) {\usebox\stepfour};
-        \node (step5) at (8.5,-10) {\usebox\stepfive};
-        \node (step6) at (16.6,-10) {\usebox\stepsix};
-        \node (step7) at (7.9,-18) {\usebox\stepseven};
-        \draw [-latex, very thick] (step1) -- (step2) node[midway, align=center, above] {\mintinline{asm}{pushq %rbx}\\\texttt{(L51@\cref{lst:ej19c})}};
-        \draw [-latex, very thick] (step2) -- (step3) node[midway, align=center, above] {\mintinline{asm}{call foo2}\\\texttt{(L53@\cref{lst:ej19c})}};
-        \draw [-latex, very thick, shorten >= 10pt, shorten <= 10pt, out=-160, in=50] (step3.-130) to node[align=center, above, sloped] {\mintinline{asm}{ret}\\\texttt{(L46@\cref{lst:ej19c})}}(step4.80);
-        \draw [-latex, very thick] (step4) -- (step5) node[midway, align=center, above] {\mintinline{asm}{call foo1}\\\texttt{(L55@\cref{lst:ej19c})}};
-        \draw [-latex, very thick] (step5) -- (step6) node[midway, align=center, above] {\mintinline{asm}{ret}\\\texttt{(L28@\cref{lst:ej19c})}};
-        \draw [-latex, very thick, shorten >= 5pt, shorten <= 10pt, in=40, out=-120] (step6.-75) to node[midway, align=center, above, sloped] {\usebox\ssevenlabel\\\texttt{(L63@\cref{lst:ej19c})}}(step7.60);
-
-    \end{tikzpicture}
-\end{adjustbox}
-\caption{Esquema de evolución de la pila durante la ejecución del código en \cref{lst:ej19c}}
-\label{fig:pilas_19d}
+\begin{figure}
+	\centering
+	\begin{adjustbox}{width = \textwidth}
+		\begin{lrbox}{\stepone}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{0.05cm}}, 
+					rows={3em},
+					hline{2} = {2}{1pt},
+					rulesep = 0pt,
+					rowsep = 1pt,
+				}
+				\SetCell{f} \tikzmarknode{ej19d_1-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ &  \\
+				\SetCell{h} \texttt{\scriptsize0x7fffffffebc7} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [decorate,decoration={brace}]
+				($(ej19d_1-ini) + (-1, .175)$) -- ($(ej19d_1-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} inicial};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\steptwo}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
+					hlines = {2}{dashed},
+					hline{1,2,10,Z} = {2}{0pt},
+					vline{2-3} = {2-9}{1pt,violet},
+					rulesep = 0pt,
+					cell{2-9}{2} = {bg=violet!10},
+					rowsep = 1pt,
+					cell{Z}{1} = {h},
+					cell{1}{1} = {f},
+				}
+				\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\tikzmarknode{ej19d_2-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [decorate,decoration={brace}]
+				($(ej19d_2-ini) + (-1, .175)$) -- ($(ej19d_2-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\stepthree}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{1.25cm}}, 
+					hlines = {2}{dashed},
+					hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
+					vline{2-3} = {2-9}{1pt,violet},
+					vline{2-3} = {10-17}{1pt,red}, 
+					%vline{2-3} = {18-25}{1pt,blue}, 
+					%vline{2-3} = {26-33}{1pt,green}, 
+					%vline{2-3} = {34-40}{1pt,orange}, 
+					rulesep = 0pt,
+					cell{2-9}{2} = {bg=violet!10},
+					cell{10-17}{2} = {bg=red!10},
+					%cell{18-25}{2} = {bg=blue!10},
+					%cell{26-33}{2} = {bg=green!10},
+					%cell{34-40}{2} = {bg=orange!10},
+					rowsep = 1pt,
+					cell{Z}{1} = {h},
+					cell{1}{1} = {f},
+				}
+				\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ &  \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\texttt{\scriptsize0x7fffffffebc0} & \\
+				\SetHline[1]{2}{1pt, violet}
+				\SetHline[2]{2}{1pt, red}
+				\texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{ej19d_3-2a}{\texttt{0x00}} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x40} \\
+				& \texttt{0x40} \\
+				\tikzmarknode{ej19d_3-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb8}}} & \tikzmarknode{ej19d_3-2b}{\texttt{0x28}} \\
+				\SetHline[1]{2}{1pt, red}
+				\texttt{\scriptsize0x7fffffffebb7} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [thick,decorate,decoration={brace},red]
+				($(ej19d_3-2a) + (0.7, 0.2)$) -- ($(ej19d_3-2b) + (0.7,-0.2)$) node [midway,xshift=1cm,text=black,align=center,text width = 2cm] {\small{}Dirección de retorno de \texttt{foo2}};
+				\draw [decorate,decoration={brace}]
+				($(ej19d_3-ini) + (-1, .175)$) -- ($(ej19d_3-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\stepfour}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
+					hlines = {2}{dashed},
+					hline{1,2,10,Z} = {2}{0pt},
+					vline{2-3} = {2-9}{1pt,violet},
+					rulesep = 0pt,
+					cell{2-9}{2} = {bg=violet!10},
+					rowsep = 1pt,
+					cell{Z}{1} = {h},
+					cell{1}{1} = {f},
+				}
+				\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\tikzmarknode{ej19d_4-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [decorate,decoration={brace}]
+				($(ej19d_4-ini) + (-1, .175)$) -- ($(ej19d_4-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\stepfive}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|m{1.25cm}}, 
+					hlines = {2}{dashed},
+					hline{1,2,10,18,26,34,41,Z} = {2}{0pt},
+					vline{2-3} = {2-9}{1pt,violet},
+					vline{2-3} = {10-17}{1pt,blue}, 
+					%vline{2-3} = {18-25}{1pt,blue}, 
+					%vline{2-3} = {26-33}{1pt,green}, 
+					%vline{2-3} = {34-40}{1pt,orange}, 
+					rulesep = 0pt,
+					cell{2-9}{2} = {bg=violet!10},
+					cell{10-17}{2} = {bg=blue!10},
+					%cell{18-25}{2} = {bg=blue!10},
+					%cell{26-33}{2} = {bg=green!10},
+					%cell{34-40}{2} = {bg=orange!10},
+					rowsep = 1pt,
+					cell{Z}{1} = {h},
+					cell{1}{1} = {f},
+				}
+				\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ &  \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\texttt{\scriptsize0x7fffffffebc0} & \\
+				\SetHline[1]{2}{1pt, violet}
+				\SetHline[2]{2}{1pt, blue}
+				\texttt{\scriptsize0x7fffffffebbf} & \tikzmarknode{ej19d_5-2a}{\texttt{0x00}} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x00} \\
+				& \texttt{0x40} \\
+				& \texttt{0x40} \\
+				\tikzmarknode{ej19d_5-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebb8}}} & \tikzmarknode{ej19d_5-2b}{\texttt{0x38}} \\
+				\SetHline[1]{2}{1pt,blue}
+				\texttt{\scriptsize0x7fffffffebb7} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [thick,decorate,decoration={brace},blue]
+				($(ej19d_5-2a) + (0.7, 0.2)$) -- ($(ej19d_5-2b) + (0.7,-0.2)$) node [midway,xshift=1cm,text=black,align=center,text width = 2cm] {\small{}Dirección de retorno de \texttt{foo1}};
+				\draw [decorate,decoration={brace}]
+				($(ej19d_5-ini) + (-1, .175)$) -- ($(ej19d_5-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\stepsix}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
+					hlines = {2}{dashed},
+					hline{1,2,10,Z} = {2}{0pt},
+					vline{2-3} = {2-9}{1pt,violet},
+					rulesep = 0pt,
+					cell{2-9}{2} = {bg=violet!10},
+					rowsep = 1pt,
+					cell{Z}{1} = {h},
+					cell{1}{1} = {f},
+				}
+				\texttt{\scriptsize0x7fffffffebc8} & $\vdots$ & & \SetCell[r=3]{c}  \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebc7} & \SetCell[r=8]{c} \rotatebox[origin=c]{90}{\small\texttt{\%rbx} del caller de \texttt{main}} \\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\\
+				\tikzmarknode{ej19d_6-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc0}}} & \\
+				\SetHline{2}{1pt, violet}
+				\texttt{\scriptsize0x7fffffffebbf} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [decorate,decoration={brace}]
+				($(ej19d_6-ini) + (-1, .175)$) -- ($(ej19d_6-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\stepseven}
+			\begin{tblr}{
+					colspec={Q[r, colsep=3pt]|Q[c, wd=0.75cm]|}, 
+					rows={3em},
+					hline{2} = {2}{1pt},
+					rulesep = 0pt,
+					rowsep = 1pt,
+				}
+				\SetCell{f} \tikzmarknode{ej19d_7-ini}{\renewcommand{\ttdefault}{pcr}\textbf{\texttt{\scriptsize0x7fffffffebc8}}} & $\vdots$ &  \\
+				\SetCell{h} \texttt{\scriptsize0x7fffffffebc7} & $\vdots$ \\
+			\end{tblr}
+			\begin{tikzpicture}[remember picture, overlay]
+				\draw [decorate,decoration={brace}]
+				($(ej19d_7-ini) + (-1, .175)$) -- ($(ej19d_7-ini) + (1, .175)$) node[midway,yshift=.3cm] {\scriptsize\texttt{\%rsp} actual};
+			\end{tikzpicture}
+		\end{lrbox}
+		
+		\begin{lrbox}{\ssevenlabel}
+			\mintinline{asm}{popq %rbx}
+		\end{lrbox}
+		\begin{tikzpicture}
+			\node (step1) at (0,0) {\usebox\stepone};
+			\node (step2) at (8.1,0) {\usebox\steptwo};
+			\node (step3) at (17,0) {\usebox\stepthree};
+			\node (step4) at (0,-10) {\usebox\stepfour};
+			\node (step5) at (8.5,-10) {\usebox\stepfive};
+			\node (step6) at (16.6,-10) {\usebox\stepsix};
+			\node (step7) at (7.9,-18) {\usebox\stepseven};
+			\draw [-latex, very thick] (step1) -- (step2) node[midway, align=center, above] {\mintinline{asm}{pushq %rbx}\\\texttt{(L51@\cref{lst:ej19c})}};
+			\draw [-latex, very thick] (step2) -- (step3) node[midway, align=center, above] {\mintinline{asm}{call foo2}\\\texttt{(L53@\cref{lst:ej19c})}};
+			\draw [-latex, very thick, shorten >= 10pt, shorten <= 10pt, out=-160, in=50] (step3.-130) to node[align=center, above, sloped] {\mintinline{asm}{ret}\\\texttt{(L46@\cref{lst:ej19c})}}(step4.80);
+			\draw [-latex, very thick] (step4) -- (step5) node[midway, align=center, above] {\mintinline{asm}{call foo1}\\\texttt{(L55@\cref{lst:ej19c})}};
+			\draw [-latex, very thick] (step5) -- (step6) node[midway, align=center, above] {\mintinline{asm}{ret}\\\texttt{(L28@\cref{lst:ej19c})}};
+			\draw [-latex, very thick, shorten >= 5pt, shorten <= 10pt, in=40, out=-120] (step6.-75) to node[midway, align=center, above, sloped] {\usebox\ssevenlabel\\\texttt{(L63@\cref{lst:ej19c})}}(step7.60);
+			
+		\end{tikzpicture}
+	\end{adjustbox}
+	\caption{Esquema de evolución de la pila durante la ejecución del código en \cref{lst:ej19c}}
+	\label{fig:pilas_19d}
 \end{figure}
 
 \section*{20)}
