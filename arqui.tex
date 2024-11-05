@@ -35,6 +35,7 @@
 \newsavebox\stepseven
 
 \newsavebox\ssevenlabel
+\newsavebox\ejninecaptionmov
 
 \newcommand{\ttbold}[1]{{\renewcommand{\ttdefault}{pcr}\texttt{\textbf{#1}}}}
 
@@ -89,7 +90,7 @@
 
 \setlength{\parindent}{0pt}
 
-#\hypersetup{colorlinks, urlcolor={blue}, allcolors={blue!70!black}}
+\hypersetup{colorlinks, urlcolor={blue}, allcolors={blue!70!black}}
 
 \begin{document}
 	\maketitle
@@ -204,8 +205,11 @@
 	
 	\subsection*{c)}
 	
+    \begin{lrbox}{\ejninecaptionmov}
+        \mintinline{asm}|movl %esi, (%rdx)|
+    \end{lrbox}
 	\begin{table}[H]
-		\caption {Esquema de memoria de los datos luego de ejecutar la línea \texttt{movl \%esi, (\%rdx)}.}
+        \caption {Esquema de memoria de los datos luego de ejecutar la línea \usebox\ejninecaptionmov.}
 		\begin{center}
 		\begin{tabular}{ |c|c|l| }
 			\hline
@@ -241,7 +245,7 @@
 	
 	Como se puede ver, los espacios de memoria de \texttt{a} y \texttt{b} cambiaron, y ahora juntos contienen la cadena ``Hola''. Esto es porque en el programa pasó lo siguiente: 
 	\begin{itemize}
-		\item La instrucción \texttt{leaq a, \%rdx} guardó la dirección de memoria de \texttt{a} en el registro \texttt{rdx}. 
+        \item La instrucción \mintinline{asm}{leaq a, %rdx} guardó la dirección de memoria de \texttt{a} en el registro \texttt{rdx}. 
 		\item Luego, la instrucción \mintinline{asm}{movl 8(%rdx), %esi} copió en \texttt{esi} los primeros 4 bytes del string guardado en \texttt{str}, pero al reves (``olaH''), respetando el formato \textit{little endian} en el que se guardan los datos de más de un byte. 
 		\item Por último, \mintinline{asm}{movl %esi, (%rdx)} copió este ``olaH'' en la dirección de memoria guardada en el registro \texttt{rdx} (dereferenciando), que justamente es la dirección de \texttt{a}.
 	\end{itemize}
